@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg
+.env
+venv/
+.ipynb_checkpoints/
+
+# Data files (large files)
+data/sales.csv
+data/reviews_raw.csv
+
+# System files
+.DS_Store
+Thumbs.db
