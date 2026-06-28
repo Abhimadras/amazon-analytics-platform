@@ -89,17 +89,17 @@ Amazon-Analytics/
 
 ## Datasets
 
-### Dataset 1 — Amazon Product Data
+### Dataset 1 - Amazon Product Data
 - **Source:** [Kaggle — Amazon Sales Dataset](https://www.kaggle.com/datasets/karkavelrajaj/amazon-sales-dataset)
 - **Size:** 1,465 products
 - **Columns:** product_id, product_name, category, discounted_price, actual_price, discount_percentage, rating, rating_count, review_content
 
-### Dataset 2 — Amazon Fine Food Reviews
+### Dataset 2 - Amazon Fine Food Reviews
 - **Source:** [Kaggle — Amazon Fine Food Reviews](https://www.kaggle.com/datasets/snap/amazon-fine-food-reviews)
 - **Size:** 568,454 reviews (50,000 sampled)
 - **Columns:** UserId, ProductId, Score, Summary, Text, HelpfulnessNumerator
 
-### Dataset 3 — Generated Sales Transactions *(synthetic)*
+### Dataset 3 - Generated Sales Transactions *(synthetic)*
 - **Generated with:** Python Faker + NumPy
 - **Size:** 200,000 orders | 20,000 customers | 3 years (2022–2024)
 - **Why synthetic?** Enables realistic transactional analysis that Datasets 1 & 2 alone don't provide
@@ -165,7 +165,7 @@ CALCULATE(SUM(inventory[inventory_value]), inventory[stock_risk] = "Overstock")
 pip install pandas numpy matplotlib seaborn scikit-learn faker vaderSentiment prophet nbformat
 ```
 
-### Step 1 — Generate Dataset 3
+### Step 1 - Generate Dataset 3
 
 ```bash
 # Place amazon.csv in data/ folder first
@@ -180,7 +180,7 @@ Output:
 ✓ Saved 1465 inventory records → data/inventory.csv
 ```
 
-### Step 2 — Run Notebooks (in order)
+### Step 2 - Run Notebooks (in order)
 
 ```bash
 cd notebooks/
@@ -194,7 +194,7 @@ Run in sequence:
 4. `04_sentiment.ipynb`
 5. `05_forecasting.ipynb`
 
-### Step 3 — SQL Setup (PostgreSQL)
+### Step 3 - SQL Setup (PostgreSQL)
 
 ```bash
 psql -U postgres -c "CREATE DATABASE amazon_analytics;"
@@ -209,7 +209,7 @@ psql -U postgres -d amazon_analytics -c "\COPY sales FROM 'data/sales_clean.csv'
 psql -U postgres -d amazon_analytics -f sql/analysis_queries.sql
 ```
 
-### Step 4 — Power BI Dashboard
+### Step 4 - Power BI Dashboard
 
 See **`dashboard/POWERBI_GUIDE.md`** for complete step-by-step instructions covering:
 - Data loading and Power Query transformations
@@ -220,36 +220,36 @@ See **`dashboard/POWERBI_GUIDE.md`** for complete step-by-step instructions cove
 
 ## Analysis Phases
 
-### Phase 1 — Data Engineering
+### Phase 1 - Data Engineering
 - Cleaned currency columns (₹ symbol, commas) from product prices
 - Built star-schema relationships: Customers → Sales → Products → Reviews
 - Derived columns: year, month, quarter, main_category, delivery_days
 
-### Phase 2 — Exploratory Data Analysis
+### Phase 2 - Exploratory Data Analysis
 - Monthly/quarterly revenue trends with seasonality detection
 - Category-level Pareto analysis (18% of products = 79% of revenue)
 - Discount effectiveness: higher discount bands showed lower margin
 - City-wise revenue heatmap across 3 years
 
-### Phase 3 — Customer Segmentation
+### Phase 3 - Customer Segmentation
 - **RFM Analysis:** Scored 19,515 customers on Recency, Frequency, Monetary
 - 7 actionable segments: Champions (4,000), Loyal (5,084), At Risk (3,039), Lost (4,835)
 - **K-Means Clustering (K=4):** Validated with elbow + silhouette methods
   - Cluster 1: Premium Buyers — high F, high M, low R
   - Cluster 4: At-Risk/Inactive — high R, low F, low M
 
-### Phase 4 — Sentiment Analysis
+### Phase 4 - Sentiment Analysis
 - VADER scored 10,000 reviews
 - 87.6% Positive | 10.5% Negative | 1.9% Neutral
 - VADER aligned with star ratings at 83% accuracy
 - Top complaint keywords: quality, bad, problem, delivery, damage
 
-### Phase 5 — Inventory Analytics
+### Phase 5 - Inventory Analytics
 - Identified 2 stockout products and 147 low-stock products
 - ₹211.2M locked in overstock (capital inefficiency)
 - Calculated months-of-stock coverage per SKU for reorder prioritization
 
-### Phase 6 — Sales Forecasting
+### Phase 6 - Sales Forecasting
 - Prophet model trained on 36 months of monthly data
 - Yearly seasonality captures Diwali (Oct-Nov) and Jan sale peaks
 - 12-month forecast with 95% confidence intervals
